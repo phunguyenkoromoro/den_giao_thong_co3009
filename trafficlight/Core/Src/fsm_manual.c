@@ -5,6 +5,7 @@
 #include "button.h"
 #include "traffic_light.h"
 #include "lcd.h"
+#include "sensor_display.h"
 
 static void show(void)
 {
@@ -18,6 +19,7 @@ void fsm_manual_enter(void)
 {
     traffic_set_state(road_state);
     show();
+    sensor_show_last();
     button_clear_all();
 }
 

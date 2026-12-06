@@ -7,6 +7,7 @@
 #include "software_timer.h"
 #include "traffic_light.h"
 #include "lcd.h"
+#include "sensor_display.h"
 
 static char shown[17];
 
@@ -33,6 +34,7 @@ void fsm_automatic_enter(void)
     setTimer(TIMER_TRAFFIC, road_duration_ms(road_state));
     shown[0] = '\0';
     show();
+    sensor_show_last();
     button_clear_all();
 }
 
