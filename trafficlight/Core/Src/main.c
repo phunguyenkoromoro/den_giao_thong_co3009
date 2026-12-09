@@ -106,8 +106,8 @@ int main(void)
   MX_USART2_UART_Init();
   MX_I2C1_Init();
   MX_TIM2_Init();
-  // hw_test_run();
   /* USER CODE BEGIN 2 */
+  hw_test_run();
   HAL_TIM_Base_Start_IT(&htim2);
   SCH_Init();
   SCH_Add_Task(toggle_PA5, 0, 50);
