@@ -34,6 +34,9 @@ static void sensor_read(void)
 
 void sensor_update(void)
 {
+#if !USE_LCD
+    return;
+#endif
     dht20_start();
     SCH_Add_Task(sensor_read, MEASURE_DELAY_TICKS, 0);
 }

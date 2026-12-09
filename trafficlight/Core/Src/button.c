@@ -1,7 +1,6 @@
 #include "button.h"
 #include "main.h"
 
-#define BUTTON_ACTIVE_LEVEL GPIO_PIN_RESET
 #define DEBOUNCE_TICKS      3
 #define HOLD_START_TICKS    100
 #define HOLD_REPEAT_TICKS   20
@@ -13,6 +12,7 @@ static const uint16_t button_pin[NO_OF_BUTTONS] = {
     BTN_1_Pin, BTN_2_Pin, BTN_3_Pin, BTN_4_Pin
 };
 
+static GPIO_PinState active_level[NO_OF_BUTTONS];
 static uint8_t last_raw[NO_OF_BUTTONS];
 static uint8_t stable[NO_OF_BUTTONS];
 static uint8_t same_count[NO_OF_BUTTONS];
@@ -22,7 +22,23 @@ static uint8_t hold_flag[NO_OF_BUTTONS];
 
 static uint8_t button_raw(uint8_t i)
 {
-    return HAL_GPIO_ReadPin(button_port[i], button_pin[i]) == BUTTON_ACTIVE_LEVEL;
+    return HAL_GPIO_ReadPin(button_port[i], button_pin[i]) == active_level[i];
+}
+
+void button_init(void)
+{
+    GPIO_InitTypeDef gpio = {0};
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_PULLUP;
+    for (uint8_t i = 0; i < NO_OF_BUTTONS; i++) {
+        gpio.Pin = button_pin[i];
+        HAL_GPIO_Init(button_port[i], &gpio);
+    }
+    HAL_Delay(5);
+    for (uint8_t i = 0; i < NO_OF_BUTTONS; i++) {
+        GPIO_PinState idle = HAL_GPIO_ReadPin(button_port[i], button_pin[i]);
+        active_level[i] = idle == GPIO_PIN_SET ? GPIO_PIN_RESET : GPIO_PIN_SET;
+    }
 }
 
 void button_read(void)

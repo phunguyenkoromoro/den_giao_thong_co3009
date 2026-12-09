@@ -22,14 +22,12 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "scheduler.h"
 #include "global.h"
+#include "scheduler.h"
 #include "software_timer.h"
 #include "button.h"
 #include "traffic_light.h"
-#include "lcd.h"
 #include "fsm_mode.h"
-#include "hw_test.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -107,12 +105,13 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  hw_test_run();
-  HAL_TIM_Base_Start_IT(&htim2);
   SCH_Init();
-  SCH_Add_Task(toggle_PA5, 0, 50);
-  SCH_Add_Task(toggle_PC9, 0, 100);
-  SCH_Add_Task(one_shot_test, 300, 0);
+  button_init();
+  fsm_mode_switch(MODE_AUTO);
+  SCH_Add_Task(timer_run, 0, 1);
+  SCH_Add_Task(button_read, 0, 1);
+  SCH_Add_Task(fsm_run, 0, 1);
+  HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
   /* Infinite loop */

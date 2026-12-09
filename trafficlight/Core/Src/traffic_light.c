@@ -2,9 +2,9 @@
 #include "main.h"
 
 static const uint8_t signal_of[4][2] = {
-    [TL_RED]   = {0, 1},
+    [TL_RED]   = {1, 1},
     [TL_GREEN] = {1, 0},
-    [TL_AMBER] = {1, 1},
+    [TL_AMBER] = {0, 1},
     [TL_OFF]   = {0, 0},
 };
 

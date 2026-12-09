@@ -1,9 +1,10 @@
 #include "lcd.h"
 #include "main.h"
+#include "global.h"
 
 extern I2C_HandleTypeDef hi2c1;
 
-#define LCD_ADDR      (0x27 << 1)
+#define LCD_ADDR      (0x21 << 1)
 #define LCD_BACKLIGHT 0x08
 #define LCD_EN        0x04
 #define LCD_RS        0x01
@@ -26,6 +27,9 @@ static void lcd_byte(uint8_t value, uint8_t rs)
 
 void lcd_init(void)
 {
+#if !USE_LCD
+    return;
+#endif
     HAL_Delay(50);
     lcd_nibble(0x03);
     HAL_Delay(5);
@@ -43,12 +47,20 @@ void lcd_init(void)
 
 void lcd_clear(void)
 {
+#if !USE_LCD
+    return;
+#endif
     lcd_byte(0x01, 0);
     HAL_Delay(2);
 }
 
 void lcd_show_line(uint8_t row, const char *text)
 {
+#if !USE_LCD
+    (void)row;
+    (void)text;
+    return;
+#endif
     lcd_byte(row == 0 ? 0x80 : 0xC0, 0);
     uint8_t i = 0;
     for (; i < LCD_COLUMNS && text[i] != '\0'; i++) {

@@ -3,6 +3,10 @@
 
 #include <stdint.h>
 
+#ifndef USE_LCD
+#define USE_LCD 0
+#endif
+
 #define BTN_MODE   0
 #define BTN_SELECT 1
 #define BTN_UP     2
